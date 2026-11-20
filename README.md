@@ -1,5 +1,9 @@
 # Tracelet
 
+<!-- project-family:start -->
+> **Project family:** [Developer Tools & Extensions](https://github.com/alvarovillalbaa#developer-tools-and-extensions) · **Area:** Browser extensions
+<!-- project-family:end -->
+
 Turn a tab recording into a task you can review and repeat.
 
 A local Chrome extension: record a tab video and timestamped actions, review
