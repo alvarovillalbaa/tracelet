@@ -79,3 +79,5 @@ under `site/downloads/`. Vercel serves `site/` as static files; recordings never
 go there. No database or backend deployment is necessary for this local app.
 
 MIT licensed.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
