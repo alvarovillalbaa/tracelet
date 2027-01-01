@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Tracelet · Replay a task, one approval at a time.</title>
+<style>
+:root{--accent:#7341bc;--soft:color-mix(in srgb,var(--accent) 9%,white);--ink:#17202b;--muted:#526171;--line:#d5dde5;--bad:#aa361b;--good:#117053}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7fa;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:auto;padding:28px 0}
+header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-size:23px;font-weight:720;letter-spacing:-.7px;display:flex;align-items:center;gap:11px}
+.brand svg{height:36px;width:36px;background:var(--accent);border-radius:11px}
+header small{color:var(--accent)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.046em;line-height:1.13}
+h2{font-size:22px;letter-spacing:-.03em}
+p{color:var(--muted)}
+main>p{margin:8px 0 24px;font-size:17px}
+small,.mono,code{font:14px/1.5 ui-monospace,Consolas,monospace}
+small{display:block;text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:600;color:var(--muted)}
+.bench{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+section,aside{min-width:0;background:white;border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 5px 16px #2c456805}
+aside{background:#152234;color:white;border-color:transparent}
+aside p,aside small{color:#c0cfdd}
+aside h2{font-size:30px;margin:6px 0 9px}
+button,input,select{font:inherit}
+button,select{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:9px;font-weight:600;cursor:pointer}
+button:hover:enabled,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ec9211;outline-offset:3px}
+button[aria-pressed=true],button.primary{color:white;background:var(--accent);border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+.actions{justify-content:flex-start;gap:9px}
+input{accent-color:var(--accent)}
+footer{margin-top:18px;font-size:14px;color:var(--muted)}
+@media(max-width:850px){.bench{grid-template-columns:1fr}section,aside{padding:18px}main{padding-top:16px}header{margin-bottom:18px}}
+body{background:#f8f6fb}
+.bench{grid-template-columns:1.04fr 1fr}
+.meter{height:6px;border-radius:4px;background:#ebe6f4;margin:16px 0}
+#bar{background:var(--accent);height:100%;border-radius:4px}
+.step{display:flex;align-items:center;gap:15px;margin-top:8px;padding:12px 14px;border:1px solid transparent;border-radius:11px}
+.step[aria-current=step]{background:var(--soft);border-color:#cfbaf4}
+.step span{flex:1}
+.step small{font-size:11px}
+.step time{font:13px monospace;color:var(--muted)}
+.step strong{font-size:14px;color:var(--accent)}
+.check{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:15px;margin-top:17px}
+input{width:19px;height:19px}
+aside{background:#291e3c}
+#board{background:#f9f8fc;padding:15px;color:#271c3a;border-radius:12px;margin:17px 0}
+.lane{display:flex;align-items:center;gap:12px;border-top:1px solid #dedbe7;padding:10px 0 2px;margin-top:10px;font-size:15px}
+.lane::before{content:'';background:#f0a235;width:10px;height:10px;border-radius:50%}
+.lane[hidden]{display:none}
+.lane:last-child::before{background:#219588}
+#notice{min-height:48px}
+.actions{margin-top:16px}
+#approve{background:#e5d4ff;color:#341853;border-color:#e5d4ff}
+#reset{background:transparent;color:white}
+@media(max-width:850px){.bench{grid-template-columns:1fr}}
+@media(max-width:520px){.step{padding:10px 5px;gap:8px}.step time{font-size:11px}.step strong{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="11"/><path d="M16 13l7 5-7 5z"/></svg>Tracelet</div>
+<small>Offline demo &nbsp; / &nbsp; Simulated replay</small>
+</header>
+<h1>Replay a task, one approval at a time.</h1>
+<p>Review a sample board workflow. Try approving a step after its target changes.</p>
+<div class="bench">
+<section>
+<div class="row"><h2>Filter the project board</h2><small id="score"></small></div>
+<div class="meter"><div id="bar"></div></div>
+<div class="step" id="row0"><time>00:02</time><span>Open filters<small>Click · Filters</small></span><strong></strong></div>
+<div class="step" id="row1"><time>00:05</time><span>Enter a project<small>Field · Project</small></span><strong></strong></div>
+<div class="step" id="row2"><time>00:08</time><span>Show results<small>Click · Apply</small></span><strong></strong></div>
+<div class="row">
+<label for="project">Replay value</label>
+<select id="project"><option value="">Select a sample</option><option>Atlas</option><option>River</option></select>
+</div>
+<label class="check"><input type="checkbox" id="changed"> Simulate a changed target label</label>
+</section>
+<aside aria-live="polite">
+<small>board.example / projects</small>
+<h2 id="target"></h2>
+<div id="board">
+<div class="row"><b>Projects</b><span id="filters"></span></div>
+<div class="lane" id="atlas">Atlas · Review the launch brief</div>
+<div class="lane" id="river">River · Draft a welcome note</div>
+</div>
+<p id="notice"></p>
+<div class="actions"><button id="approve"></button><button id="reset">Reset</button></div>
+</aside>
+</div>
+<footer>Simulation only. This file records nothing and controls no tabs. In the extension, visible page content is recorded. Checklist edits do not redact video.</footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+let step = 0;
+const labels = ['Click Filters', 'Fill Project', 'Click Apply', 'Check the result'];
+const notes = ['A single matching button is ready. Approve only this click.',
+  'Choose a sample value for this replay. Captured actions contain no field values.',
+  'Verify the proposed filter before approving the next click.',
+  'Three simulated events dispatched. Inspect the result yourself.'];
+function render() {
+  const done = step === 3;
+  const changed = !done && byId('changed').checked;
+  const project = byId('project').value;
+  const missing = step === 1 && !project;
+  byId('project').disabled = step !== 1;
+  byId('changed').disabled = done;
+  for (let i = 0; i < 3; i++) {
+    const row = byId('row' + i);
+    row.setAttribute('aria-current', i === step ? 'step' : 'false');
+    row.querySelector('strong').textContent = i < step ? 'Sent' : i > step ? 'Waiting' : changed ? 'Refused' : 'Next';
+  }
+  byId('bar').style.width = 100 * step / 3 + '%';
+  byId('score').textContent = step + ' / 3 sent';
+  byId('target').textContent = changed ? 'Target changed' : labels[step];
+  byId('notice').textContent = changed ? 'Refused. Restore the original label to continue this simulation.' : notes[step];
+  byId('filters').textContent = ['All projects', 'Filters open', 'Draft · ' + project, 'Filtered · ' + project][step];
+  byId('atlas').hidden = done && project !== 'Atlas';
+  byId('river').hidden = done && project !== 'River';
+  byId('approve').textContent = done ? 'Replay complete' : 'Approve step ' + (step + 1);
+  byId('approve').disabled = done || missing || changed;
+}
+byId('project').onchange = render;
+byId('changed').onchange = render;
+byId('approve').onclick = () => {
+  if (step < 3 && !byId('changed').checked && (step !== 1 || byId('project').value)) step++;
+  render();
+};
+byId('reset').onclick = () => {
+  step = 0;
+  byId('project').value = '';
+  byId('changed').checked = false;
+  render();
+};
+render();
+</script>
+</body>
+</html>
