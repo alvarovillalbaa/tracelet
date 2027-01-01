@@ -4,6 +4,19 @@
 > **Project family:** [Developer Tools & Extensions](https://github.com/alvarovillalbaa#developer-tools-and-extensions) · **Area:** Browser extensions
 <!-- project-family:end -->
 
+**[Download Tracelet for Chrome](https://tracelet-three.vercel.app/downloads/tracelet-0.1.0.zip)** · [Installation](#install) · [MIT](LICENSE)
+
+[![A three-step project board workflow with individual approvals and a simulated target check](docs/launch/preview.png)](docs/launch/index.html)
+
+**[Open the offline demo](docs/launch/index.html)** · [Watch the 30-second walkthrough](docs/launch/demo.mp4) · [Five use cases](docs/launch/use-cases.md) · [Contributing](CONTRIBUTING.md)
+
+On GitHub, choose **Download raw file** on the HTML demo and open it locally.
+Approve the first click, supply a sample project name and simulate a changed
+target before the final step. The example uses a fictional board and controls
+no tabs. No account, API key, installation or recording required.
+
+## What the extension does
+
 Turn a tab recording into a task you can review and repeat.
 
 A local Chrome extension: record a tab video and timestamped actions, review
