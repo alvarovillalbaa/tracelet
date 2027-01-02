@@ -1,5 +1,12 @@
 # Tracelet
 
+> **Tracelet has moved to [Traverse Recorder](https://github.com/alvarovillalbaa/traverse/pull/6).**
+> This repository retains the original extension and its history.
+> [Install Recorder and move your workflows](https://github.com/alvarovillalbaa/traverse/blob/d1ecc41c13a54ab4c52c0170fc6c692e54436889/recorder/README.md#move-from-tracelet).
+> Export each workflow as JSON and save its WebM separately before removing
+> Tracelet. Chrome may give the new extension a separate local library.
+> The instructions below describe the original version.
+
 <!-- project-family:start -->
 > **Project family:** [Developer Tools & Extensions](https://github.com/alvarovillalbaa#developer-tools-and-extensions) · **Area:** Browser extensions
 <!-- project-family:end -->
